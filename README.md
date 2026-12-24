@@ -191,9 +191,12 @@ continua igual. `GET /health` mostra `telegram.botConfigurado`.
 2. No painel do Render (brittech-proxy → **Environment Variables**), crie
    a variável **`TELEGRAM_BOT_TOKEN`** com o token e salve. O Render
    reinicia o serviço sozinho.
-3. No restart, o proxy **registra o webhook sozinho** na Bot API para
-   `https://brittech-proxy.onrender.com/api/telegram`. Confira no log:
-   "telegram: webhook registrado em https://brittech-proxy.onrender.com/api/telegram".
+3. No restart, o proxy **registra o webhook sozinho** na Bot API. O
+   endereço padrão é o do servidor EC2,
+   `https://brittech-proxy.duckdns.org/api/telegram`. Se o proxy rodar em
+   outro endereço (por exemplo, ainda no Render), crie também a variável
+   **`TELEGRAM_WEBHOOK_URL`** com a URL dele terminando em `/api/telegram`.
+   Confira no log: "telegram: webhook registrado em <URL>".
 4. No Telegram, abra o bot e mande `/start`. Pronto — o Brito responde.
    (Opcional: `TELEGRAM_WEBHOOK_SECRET` com um valor qualquer — o mesmo
    valor tem que ir no `setWebhook`; o proxy já valida o cabeçalho
@@ -244,6 +247,7 @@ No painel do serviço, em **Environment**:
 |---|---|
 | `MARITACA_API_KEY` | a chave da Maritaca (cole aqui — ela fica só no Render) |
 | `TELEGRAM_BOT_TOKEN` | o token do bot do Telegram (@BotFather) — sem ele, o bot fica inerte; com ele, o webhook se registra sozinho no restart |
+| `TELEGRAM_WEBHOOK_URL` | (opcional) URL do webhook; padrão `https://brittech-proxy.duckdns.org/api/telegram` (servidor EC2) |
 | `TELEGRAM_WEBHOOK_SECRET` | (opcional) segredo do webhook, validado no cabeçalho de cada update |
 | `TELEGRAM_AUTO_REGISTRO` | (opcional) `0` desliga o registro automático do webhook |
 | `TELEGRAM_LIMITE_PLANOS_DIA` | (opcional) limite diário de planos/documentos por usuário (padrão: 5) |

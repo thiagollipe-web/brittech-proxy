@@ -51,7 +51,7 @@ const { postJson, chamarProvedorOpenAI } = require('./ia');
 // o servidor — e para que o bot fique inerte sem ele.
 function botToken() { return process.env.TELEGRAM_BOT_TOKEN || ''; }
 function webhookUrl() {
-  return process.env.TELEGRAM_WEBHOOK_URL || 'https://brittech-proxy.onrender.com/api/telegram';
+  return process.env.TELEGRAM_WEBHOOK_URL || 'https://brittech-proxy.duckdns.org/api/telegram';
 }
 function webhookSecret() { return process.env.TELEGRAM_WEBHOOK_SECRET || ''; }
 function registroAutomatico() { return process.env.TELEGRAM_AUTO_REGISTRO !== '0'; }

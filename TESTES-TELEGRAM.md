@@ -23,7 +23,7 @@ Resultado: **40 PASS, 0 FAIL** (saída 0).
 - Limites: 5 planos/dia (o 6º é negado, motivo "planos"), 30
   mensagens/dia (a 31ª é negada, motivo "mensagens"), um usuário no
   limite não afeta outro.
-- `montarCorpoWebhook`: URL padrão `https://brittech-proxy.onrender.com/api/telegram`, sem segredo.
+- `montarCorpoWebhook`: URL padrão `https://brittech-proxy.duckdns.org/api/telegram`, sem segredo.
 - `botAtivo()`: falso sem `TELEGRAM_BOT_TOKEN`.
 - `processarUpdate` sem token: inerte, não lança nada.
 
