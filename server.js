@@ -22,7 +22,7 @@
 //                      https://thiagollipe-web.github.io)
 //   TELEGRAM_BOT_TOKEN token do bot do Telegram (@BotFather) — sem ele,
 //                      o bot fica inerte e o resto do proxy não muda
-//   TELEGRAM_WEBHOOK_URL URL do webhook (padrão: a URL do Render)
+//   TELEGRAM_WEBHOOK_URL URL do webhook (padrão: https://brittech-proxy.duckdns.org/api/telegram, o servidor EC2)
 //   TELEGRAM_WEBHOOK_SECRET segredo opcional do webhook (valida o Telegram)
 //   TELEGRAM_AUTO_REGISTRO '0' desliga o registro automático do webhook
 //   TELEGRAM_LIMITE_PLANOS_DIA limite diário de planos/doc por usuário (5)

@@ -167,8 +167,8 @@ async function parteA() {
     assert.ok(tg.podeUsar(900003, 'plano').ok);
     assert.ok(tg.podeUsar(900003, 'mensagem').ok);
   });
-  await teste('montarCorpoWebhook: URL padrão do Render, sem segredo', () => {
-    assert.deepStrictEqual(tg.montarCorpoWebhook(), { url: 'https://brittech-proxy.onrender.com/api/telegram' });
+  await teste('montarCorpoWebhook: URL padrão do servidor EC2, sem segredo', () => {
+    assert.deepStrictEqual(tg.montarCorpoWebhook(), { url: 'https://brittech-proxy.duckdns.org/api/telegram' });
   });
   await teste('botAtivo: falso sem TELEGRAM_BOT_TOKEN', () => {
     assert.strictEqual(tg.botAtivo(), false);
